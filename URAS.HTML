@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10151f">
+    <title>URAS | Chess Arena</title>
+    <link rel="stylesheet" href="URAS.CSS">
+</head>
+<body>
+
+<div class="app">
+
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-icon">♞</div>
+            <div>
+                <h1>URAS</h1>
+                <span>CHESS ARENA</span>
+            </div>
+        </div>
+        <div class="online-status">
+            <span class="status-dot"></span>
+            LOCAL GAME
+        </div>
+    </header>
+
+    <main class="main-layout">
+
+        <section class="game-section">
+
+            <div class="game-header">
+                <div>
+                    <span class="eyebrow">CHESS EXPERIENCE</span>
+                    <h2>ساحة الشطرنج</h2>
+                </div>
+                <div class="game-badge" id="gameModeLabel">ضد الكمبيوتر</div>
+            </div>
+
+            <div class="player-card" id="blackPlayerCard">
+                <div class="player-avatar">♚</div>
+                <div class="player-info">
+                    <strong id="blackPlayerName">الكمبيوتر</strong>
+                    <span id="blackPlayerLevel">مستوى متوسط</span>
+                </div>
+                <div class="player-time" id="blackClock">05:00</div>
+            </div>
+
+            <div class="board-frame">
+                <div class="board-coordinates left-coordinates">
+                    <span>8</span><span>7</span><span>6</span><span>5</span>
+                    <span>4</span><span>3</span><span>2</span><span>1</span>
+                </div>
+
+                <div id="chessBoard" class="chess-board" aria-label="رقعة الشطرنج"></div>
+
+                <div class="board-coordinates bottom-coordinates">
+                    <span>a</span><span>b</span><span>c</span><span>d</span>
+                    <span>e</span><span>f</span><span>g</span><span>h</span>
+                </div>
+            </div>
+
+            <div class="player-card bottom-player" id="whitePlayerCard">
+                <div class="player-avatar">♔</div>
+                <div class="player-info">
+                    <strong id="whitePlayerName">أنت</strong>
+                    <span id="whitePlayerLevel">الأبيض</span>
+                </div>
+                <div class="player-time" id="whiteClock">05:00</div>
+            </div>
+
+            <div class="game-information">
+                <div class="info-item">
+                    <span>الحالة</span>
+                    <strong id="gameStatus">جاهز للعب</strong>
+                </div>
+                <div class="info-item">
+                    <span>الدور</span>
+                    <strong id="currentTurn">الأبيض</strong>
+                </div>
+                <div class="info-item">
+                    <span>النقلات</span>
+                    <strong id="moveCounter">0</strong>
+                </div>
+                <div class="info-item">
+                    <span>المدة</span>
+                    <strong id="gameDuration">00:00</strong>
+                </div>
+            </div>
+
+            <div class="game-controls">
+                <button id="undoButton" class="control-button">↶ تراجع</button>
+                <button id="flipButton" class="control-button">⇅ قلب الرقعة</button>
+                <button id="restartButton" class="control-button">⟳ إعادة</button>
+                <button id="resignButton" class="control-button danger-button">استسلام</button>
+            </div>
+
+        </section>
+
+        <aside class="sidebar">
+
+            <section class="panel">
+                <div class="panel-heading">
+                    <h3>إعداد المباراة</h3>
+                    <span>GAME SETTINGS</span>
+                </div>
+
+                <label for="gameMode">نمط اللعب</label>
+                <select id="gameMode">
+                    <option value="ai">ضد الكمبيوتر</option>
+                    <option value="local">لاعب ضد لاعب</option>
+                </select>
+
+                <label for="difficulty">مستوى الكمبيوتر</label>
+                <select id="difficulty">
+                    <option value="easy">مبتدئ</option>
+                    <option value="medium" selected>متوسط</option>
+                    <option value="hard">متقدم</option>
+                    <option value="expert">خبير</option>
+                </select>
+
+                <label for="playerColor">لون قطعك</label>
+                <select id="playerColor">
+                    <option value="w">الأبيض</option>
+                    <option value="b">الأسود</option>
+                    <option value="random">عشوائي</option>
+                </select>
+
+                <label for="timeControl">وقت المباراة</label>
+                <select id="timeControl">
+                    <option value="1">دقيقة واحدة</option>
+                    <option value="3">3 دقائق</option>
+                    <option value="5" selected>5 دقائق</option>
+                    <option value="10">10 دقائق</option>
+                    <option value="15">15 دقيقة</option>
+                </select>
+
+                <button id="startButton" class="primary-button">
+                    بدء مباراة جديدة
+                </button>
+            </section>
+
+            <section class="panel">
+                <div class="panel-heading">
+                    <h3>سجل النقلات</h3>
+                    <span id="historyCount">0</span>
+                </div>
+                <div id="moveHistory" class="move-history">
+                    <div class="empty-state">لم تبدأ أي نقلة بعد</div>
+                </div>
+            </section>
+
+            <section class="panel">
+                <div class="panel-heading">
+                    <h3>معلومات المباراة</h3>
+                    <span>GAME INFO</span>
+                </div>
+                <div class="detail-row">
+                    <span>آخر نقلة</span>
+                    <strong id="lastMove">—</strong>
+                </div>
+                <div class="detail-row">
+                    <span>حالة الملك</span>
+                    <strong id="kingStatus">آمن</strong>
+                </div>
+                <div class="detail-row">
+                    <span>الصوت</span>
+                    <button id="soundButton" class="small-button">مفعل</button>
+                </div>
+            </section>
+
+            <section class="panel">
+                <div class="panel-heading">
+                    <h3>إحصائياتك</h3>
+                    <span>STATISTICS</span>
+                </div>
+                <div class="stats-grid">
+                    <div><strong id="statGames">0</strong><span>المباريات</span></div>
+                    <div><strong id="statWins">0</strong><span>الفوز</span></div>
+                    <div><strong id="statLosses">0</strong><span>الخسارة</span></div>
+                    <div><strong id="statDraws">0</strong><span>التعادل</span></div>
+                </div>
+            </section>
+
+        </aside>
+    </main>
+
+    <footer>
+        <span>URAS CHESS ARENA</span>
+        <span>VERSION 1.0.0</span>
+    </footer>
+
+</div>
+
+<div id="resultModal" class="modal hidden">
+    <div class="modal-card">
+        <div class="result-icon" id="resultIcon">♔</div>
+        <h2 id="resultTitle">انتهت المباراة</h2>
+        <p id="resultDescription"></p>
+        <div class="result-details">
+            <div><span>النقلات</span><strong id="resultMoves">0</strong></div>
+            <div><span>المدة</span><strong id="resultDuration">00:00</strong></div>
+        </div>
+        <button id="modalRestartButton" class="primary-button">مباراة جديدة</button>
+        <button id="modalCloseButton" class="control-button">إغلاق</button>
+    </div>
+</div>
+
+<div id="toastContainer" class="toast-container"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<script src="URAS.JS"></script>
+
+</body>
+</html>

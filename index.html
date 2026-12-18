@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10131c">
+
+    <title>Chess Arena | منصة الشطرنج</title>
+
+    <meta name="description" content="Chess Arena - منصة شطرنج متكاملة للعب والتدريب والتحليل.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="Chess.css">
+
+    <!-- Application Modules -->
+    <script defer src="Engine.js"></script>
+    <script defer src="AI.js"></script>
+    <script defer src="Analysis.js"></script>
+    <script defer src="Training.js"></script>
+    <script defer src="Sound.js"></script>
+    <script defer src="Stats.js"></script>
+    <script defer src="Storage.js"></script>
+
+    <!-- Main Application -->
+    <script defer src="Chess.js"></script>
+</head>
+
+<body>
+
+    <!-- Main Application -->
+    <div id="app">
+
+        <!-- Header -->
+        <header id="mainHeader">
+
+            <div class="brand">
+                <div class="brand-icon">♟</div>
+
+                <div class="brand-info">
+                    <h1>CHESS ARENA</h1>
+                    <span>THE ULTIMATE CHESS EXPERIENCE</span>
+                </div>
+            </div>
+
+            <nav class="main-navigation">
+                <button data-page="home">الرئيسية</button>
+                <button data-page="play">اللعب</button>
+                <button data-page="training">التدريب</button>
+                <button data-page="analysis">التحليل</button>
+                <button data-page="stats">الإحصائيات</button>
+            </nav>
+
+            <div class="header-actions">
+                <button id="soundToggle" aria-label="الصوت">🔊</button>
+                <button id="themeToggle" aria-label="المظهر">🌙</button>
+            </div>
+
+        </header>
+
+        <!-- Main Layout -->
+        <main id="mainContent">
+
+            <!-- Sidebar -->
+            <aside id="sidebar">
+
+                <h3>القائمة الرئيسية</h3>
+
+                <button data-page="home">🏠 الرئيسية</button>
+                <button data-page="play">♟ اللعب</button>
+                <button data-page="computer">🤖 اللعب ضد الروبوت</button>
+                <button data-page="training">🎓 التدريب والتعليم</button>
+                <button data-page="analysis">📊 تحليل المباريات</button>
+                <button data-page="history">📜 سجل المباريات</button>
+                <button data-page="stats">🏆 الإحصائيات</button>
+                <button data-page="settings">⚙️ الإعدادات</button>
+
+            </aside>
+
+            <!-- Content -->
+            <section id="pageContent">
+
+                <!-- Home -->
+                <section id="homePage" class="page">
+
+                    <div class="welcome-section">
+                        <h2>مرحباً بك في Chess Arena</h2>
+                        <p>منصتك المتكاملة لعالم الشطرنج.</p>
+                        <button data-page="play">ابدأ اللعب ♟</button>
+                    </div>
+
+                </section>
+
+                <!-- Play -->
+                <section id="playPage" class="page" hidden>
+
+                    <div class="game-layout">
+
+                        <div class="board-container">
+
+                            <div class="player-info" id="blackPlayer">
+                                <div class="player-avatar">♚</div>
+                                <div>
+                                    <strong id="blackPlayerName">Black</strong>
+                                    <span id="blackPlayerRating">1200 ELO</span>
+                                </div>
+                            </div>
+
+                            <div id="chessBoard"
+                                 class="chess-board"
+                                 role="grid"
+                                 aria-label="رقعة الشطرنج">
+                            </div>
+
+                            <div class="player-info" id="whitePlayer">
+                                <div class="player-avatar">♔</div>
+                                <div>
+                                    <strong id="whitePlayerName">Player</strong>
+                                    <span id="whitePlayerRating">1200 ELO</span>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- Game Controls -->
+                        <aside class="game-controls">
+
+                            <h2>لوحة التحكم</h2>
+
+                            <div id="gameStatus">
+                                جاهز للعب
+                            </div>
+
+                            <div class="game-actions">
+                                <button id="newGameBtn">مباراة جديدة</button>
+                                <button id="undoMoveBtn">تراجع</button>
+                                <button id="flipBoardBtn">قلب الرقعة</button>
+                                <button id="hintBtn">تلميح</button>
+                                <button id="resignBtn">إنهاء المباراة</button>
+                            </div>
+
+                            <div class="game-information">
+                                <p>مدة المباراة</p>
+                                <strong id="gameDuration">00:00</strong>
+
+                                <p>عدد النقلات</p>
+                                <strong id="moveCount">0</strong>
+                            </div>
+
+                            <div class="move-history">
+                                <h3>سجل النقلات</h3>
+                                <div id="moveHistory"></div>
+                            </div>
+
+                        </aside>
+
+                    </div>
+
+                </section>
+
+                <!-- Computer -->
+                <section id="computerPage" class="page" hidden>
+
+                    <h2>اللعب ضد الروبوت</h2>
+
+                    <label for="aiDifficulty">مستوى الصعوبة</label>
+
+                    <select id="aiDifficulty">
+                        <option value="1">مبتدئ</option>
+                        <option value="2">متوسط</option>
+                        <option value="3">متقدم</option>
+                        <option value="4">خبير</option>
+                    </select>
+
+                    <label for="playerColor">لون القطع</label>
+
+                    <select id="playerColor">
+                        <option value="white">الأبيض</option>
+                        <option value="black">الأسود</option>
+                        <option value="random">عشوائي</option>
+                    </select>
+
+                    <button id="startComputerGame">
+                        ابدأ المباراة
+                    </button>
+
+                </section>
+
+                <!-- Training -->
+                <section id="trainingPage" class="page" hidden>
+                    <h2>التدريب والتعليم</h2>
+                    <div id="trainingContent"></div>
+                </section>
+
+                <!-- Analysis -->
+                <section id="analysisPage" class="page" hidden>
+                    <h2>تحليل الشطرنج</h2>
+                    <div id="analysisContent"></div>
+                </section>
+
+                <!-- History -->
+                <section id="historyPage" class="page" hidden>
+                    <h2>سجل المباريات</h2>
+                    <div id="historyContent"></div>
+                </section>
+
+                <!-- Statistics -->
+                <section id="statsPage" class="page" hidden>
+                    <h2>إحصائيات اللاعب</h2>
+                    <div id="statsContent"></div>
+                </section>
+
+                <!-- Settings -->
+                <section id="settingsPage" class="page" hidden>
+                    <h2>الإعدادات</h2>
+                    <div id="settingsContent"></div>
+                </section>
+
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer id="mainFooter">
+            <p>CHESS ARENA © 2026</p>
+            <span>Built for Chess Lovers ♟</span>
+        </footer>
+
+    </div>
+
+</body>
+</html>
